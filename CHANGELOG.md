@@ -3,6 +3,17 @@
 All notable changes to **kiro-keybindings** are documented here.
 
 
+## 2026.12.03
+
+### What Changed
+- Comment no longer names kiro-hyprland-noctura: kiro-hyprland-noctura is retired (never an official edition; packages and repos deleted).
+
+### Technical Details
+- Comment-only change in `main.py`; rides along with the next real update, no rebuild needed.
+
+### Files Modified
+- `usr/share/kiro-keybindings/main.py`
+
 ## 2026.10.17
 
 ### What Changed

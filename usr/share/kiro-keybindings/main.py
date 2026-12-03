@@ -32,7 +32,7 @@ WM_MAP = {
     "awesome": "awesome",
     "leftwm": "leftwm",
     "xfwm4": "xfce4",
-    # All Kiro Hyprland editions (kiro-hyprland/-dms/-noctalia/-noctura) run the
+    # All Kiro Hyprland editions (kiro-hyprland/-dms/-noctalia) run the
     # same "Hyprland" process but are launched with --config pointing at their own
     # ~/.config/<edition>/ folder, where each ships its keybindings.txt. detect_wm()
     # special-cases Hyprland via _hypr_config_dir() to read that per-edition dir from
