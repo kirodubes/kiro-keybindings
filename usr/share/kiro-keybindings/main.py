@@ -105,6 +105,7 @@ def _niri_config_dir():
 DESKTOP_SHEETS = {
     "budgie": ("budgie-desktop", "/usr/share/kiro-budgie-keybindings/keybindings.txt"),
     "mate": ("mate", "/usr/share/kiro-mate-keybindings/keybindings.txt"),
+    "x-cinnamon": ("cinnamon", "/usr/share/kiro-cinnamon-keybindings/keybindings.txt"),
 }
 
 

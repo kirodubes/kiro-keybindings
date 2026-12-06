@@ -6,6 +6,7 @@ All notable changes to **kiro-keybindings** are documented here.
 ## 2026.12.06
 
 ### What Changed
+- **Cinnamon shows its own sheet** (from kiro-cinnamon-keybindings; X11 and Wayland report `X-Cinnamon`).
 - **MATE shows its own sheet** (from kiro-mate-keybindings), like Budgie.
 - **Budgie shows its own sheet.** Budgie 10.10 runs on labwc, so the sheet opened the kiro-labwc keys there. A
   Budgie session is now recognised first and shows the Budgie sheet from kiro-budgie-keybindings.
@@ -16,7 +17,7 @@ All notable changes to **kiro-keybindings** are documented here.
   `/usr/share/kiro-budgie-keybindings/keybindings.txt` (users created before the package was installed).
 - Checked on a Budgie session: title "budgie-desktop", the Kiro keys plus Budgie's own section.
 - The Budgie check became a small `DESKTOP_SHEETS` table (XDG_CURRENT_DESKTOP word -> config dir, packaged sheet):
-  budgie and mate; Cinnamon and GNOME get a line each when their packages exist.
+  budgie, mate, x-cinnamon; GNOME gets a line when its package exists.
 
 ### Files Modified
 - `usr/share/kiro-keybindings/main.py`
