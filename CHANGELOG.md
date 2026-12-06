@@ -3,6 +3,21 @@
 All notable changes to **kiro-keybindings** are documented here.
 
 
+## 2026.12.06
+
+### What Changed
+- **Budgie shows its own sheet.** Budgie 10.10 runs on labwc, so the sheet opened the kiro-labwc keys there. A
+  Budgie session is now recognised first and shows the Budgie sheet from kiro-budgie-keybindings.
+
+### Technical Details
+- `main.py`: `_is_budgie()` (`XDG_CURRENT_DESKTOP` contains Budgie, or `budgie-panel` runs) is checked before the
+  compositor list; the sheet is `~/.config/budgie-desktop/keybindings.txt`, else the packaged
+  `/usr/share/kiro-budgie-keybindings/keybindings.txt` (users created before the package was installed).
+- Checked on a Budgie session: title "budgie-desktop", the Kiro keys plus Budgie's own section.
+
+### Files Modified
+- `usr/share/kiro-keybindings/main.py`
+
 ## 2026.12.03
 
 ### What Changed

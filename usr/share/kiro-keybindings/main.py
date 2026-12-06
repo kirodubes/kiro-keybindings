@@ -100,8 +100,17 @@ def _niri_config_dir():
     return Path(os.path.expanduser(cfg)).parent.name if cfg else "niri"
 
 
+def _is_budgie():
+    """True in a Budgie session: Budgie 10.10 runs on labwc, so it must be told apart from kiro-labwc."""
+    if "budgie" in (os.environ.get("XDG_CURRENT_DESKTOP") or "").lower():
+        return True
+    return subprocess.run(["pgrep", "-x", "budgie-panel"], capture_output=True).returncode == 0
+
+
 def detect_wm():
     """Return the config-dir name of the running TWM, or None."""
+    if _is_budgie():
+        return "budgie-desktop"
     hypr = _hypr_config_dir()
     if hypr:
         return hypr
@@ -152,6 +161,10 @@ def resolve_file(explicit, dev=False):
     if user.exists():
         return user, []
     bundled = Path(__file__).resolve().parent / f"{wm}.keybindings.txt"
+    if wm == "budgie-desktop":
+        # kiro-budgie-keybindings ships the sheet here too, for users created before it was installed (skel only
+        # reaches new users)
+        bundled = Path("/usr/share/kiro-budgie-keybindings/keybindings.txt")
     if bundled.exists():
         return bundled, []
     return None, [
