@@ -100,17 +100,30 @@ def _niri_config_dir():
     return Path(os.path.expanduser(cfg)).parent.name if cfg else "niri"
 
 
-def _is_budgie():
-    """True in a Budgie session: Budgie 10.10 runs on labwc, so it must be told apart from kiro-labwc."""
-    if "budgie" in (os.environ.get("XDG_CURRENT_DESKTOP") or "").lower():
-        return True
-    return subprocess.run(["pgrep", "-x", "budgie-panel"], capture_output=True).returncode == 0
+# Full desktops with a kiro-<desktop>-keybindings package: XDG_CURRENT_DESKTOP word -> (config dir, packaged sheet).
+# Checked before the compositor list: Budgie 10.10 runs on labwc and must not get the kiro-labwc sheet.
+DESKTOP_SHEETS = {
+    "budgie": ("budgie-desktop", "/usr/share/kiro-budgie-keybindings/keybindings.txt"),
+    "mate": ("mate", "/usr/share/kiro-mate-keybindings/keybindings.txt"),
+}
+
+
+def _full_desktop():
+    """Config-dir name of a running full desktop from DESKTOP_SHEETS, or None."""
+    names = (os.environ.get("XDG_CURRENT_DESKTOP") or "").lower().split(":")
+    for word, (cfg, _sheet) in DESKTOP_SHEETS.items():
+        if word in names:
+            return cfg
+    if subprocess.run(["pgrep", "-x", "budgie-panel"], capture_output=True).returncode == 0:
+        return "budgie-desktop"
+    return None
 
 
 def detect_wm():
     """Return the config-dir name of the running TWM, or None."""
-    if _is_budgie():
-        return "budgie-desktop"
+    desktop = _full_desktop()
+    if desktop:
+        return desktop
     hypr = _hypr_config_dir()
     if hypr:
         return hypr
@@ -161,10 +174,11 @@ def resolve_file(explicit, dev=False):
     if user.exists():
         return user, []
     bundled = Path(__file__).resolve().parent / f"{wm}.keybindings.txt"
-    if wm == "budgie-desktop":
-        # kiro-budgie-keybindings ships the sheet here too, for users created before it was installed (skel only
-        # reaches new users)
-        bundled = Path("/usr/share/kiro-budgie-keybindings/keybindings.txt")
+    for cfg, sheet in DESKTOP_SHEETS.values():
+        if wm == cfg:
+            # the kiro-<desktop>-keybindings package ships the sheet here too, for users created before it was
+            # installed (skel only reaches new users)
+            bundled = Path(sheet)
     if bundled.exists():
         return bundled, []
     return None, [
