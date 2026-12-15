@@ -3,6 +3,23 @@
 All notable changes to **kiro-keybindings** are documented here.
 
 
+## 2026.12.15
+
+### What Changed
+- **The sheet fits small screens.** It always opened at 1440x820, so on a 1280x800 screen (found in a KiroTux
+  awesome VM) it sat at -80,-10 and the left column was cut off. The window is now never larger than the monitor
+  it opens on; screens that are big enough keep the old size. Where it opens is unchanged.
+
+### Technical Details
+- `Cheatsheet.qml` `Component.onCompleted`: width/height are capped to `Screen.width - 60` / `Screen.height - 60`
+  (room for a bar) before the existing centering, so the window is centred inside the monitor. The body is already a
+  `ScrollView`, so cards scroll instead of being clipped. Skipped for `--shot`: the offscreen screen is tiny.
+- Checked under Xvfb: 1280x800 gives 1220x740 at 30,30 with all three columns visible; 1920x1080 keeps 1440x820.
+
+### Files Modified
+- `usr/share/kiro-keybindings/Cheatsheet.qml`
+- `CHANGELOG.md`
+
 ## 2026.12.06
 
 ### What Changed

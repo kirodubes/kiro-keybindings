@@ -170,6 +170,12 @@ Window {
     }
 
     Component.onCompleted: {
+        // Never larger than the monitor it opens on (1280x800 VMs cut off the left column);
+        // the margin leaves room for a bar. Offscreen --shot screens are tiny, so keep full size there.
+        if (!appShot) {
+            width = Math.min(width, Screen.width - 60)
+            height = Math.min(height, Screen.height - 60)
+        }
         x = Math.round(Screen.width / 2 - width / 2)
         y = Math.round(Screen.height / 2 - height / 2)
         searchField.forceActiveFocus()
