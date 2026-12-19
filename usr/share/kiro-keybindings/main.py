@@ -31,6 +31,9 @@ WM_MAP = {
     "qtile": "qtile",
     "awesome": "awesome",
     "leftwm": "leftwm",
+    # kiro-xmonad: the running WM is the user's compiled ~/.cache/xmonad/xmonad-x86_64-linux,
+    # whose process name the kernel cuts to 15 characters; config dir ~/.config/xmonad/.
+    "xmonad-x86_64-l": "xmonad",
     "xfwm4": "xfce4",
     # All Kiro Hyprland editions (kiro-hyprland/-dms/-noctalia) run the
     # same "Hyprland" process but are launched with --config pointing at their own

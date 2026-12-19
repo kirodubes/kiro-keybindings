@@ -3,6 +3,19 @@
 All notable changes to **kiro-keybindings** are documented here.
 
 
+## 2026.12.19
+
+### What Changed
+- **xmonad is detected.** The new kiro-xmonad edition's cheatsheet (`~/.config/xmonad/keybindings.txt`) opens on
+  Super+Ctrl+S.
+
+### Technical Details
+- `WM_MAP` key `xmonad-x86_64-l`: the running WM is the user's compiled `~/.cache/xmonad/xmonad-x86_64-linux`, and
+  `pgrep -x` matches the kernel's 15-character process name, so a plain `xmonad` key would never match.
+
+### Files Modified
+- `usr/share/kiro-keybindings/main.py`
+
 ## 2026.12.15
 
 ### What Changed
