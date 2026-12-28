@@ -3,6 +3,19 @@
 All notable changes to **kiro-keybindings** are documented here.
 
 
+## 2026.12.28
+
+### What Changed
+- **One window only.** Pressing Super + Ctrl + S again no longer opens a second overview next to the first (Erik). The open one closes and the new one
+  opens on the workspace you are on.
+
+### Technical Details
+- `replace_running()`: the process number is in `$XDG_RUNTIME_DIR/kiro-keybindings.pid`; a new start ends the previous one after checking that
+  the number still belongs to kiro-keybindings. A lock on the file keeps a held key from leaving two. Not used with `--shot`.
+
+### Files Modified
+- `usr/share/kiro-keybindings/main.py`, `CHANGELOG.md`
+
 ## 2026.12.19
 
 ### What Changed

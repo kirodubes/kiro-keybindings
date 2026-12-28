@@ -2,7 +2,9 @@
 """Kiro Keybindings — a slick PySide6/QML cheatsheet that auto-detects the running
 TWM, finds that environment's keybindings.txt, and renders it with live search."""
 import argparse
+import fcntl
 import os
+import signal
 import subprocess
 import sys
 import threading
@@ -215,6 +217,26 @@ def show_launch_error(reasons):
         print("kiro-keybindings: could not open cheatsheet:\n" + body, file=sys.stderr)
 
 
+def replace_running():
+    """Close the cheatsheet that is still open, so the key never stacks windows and the new one opens where the user is."""
+    runtime = os.environ.get("XDG_RUNTIME_DIR")
+    if not runtime:
+        return
+    try:
+        with open(os.path.join(runtime, "kiro-keybindings.pid"), "a+", encoding="utf-8") as f:
+            # held key: several start at once, each must see the one before it
+            fcntl.flock(f, fcntl.LOCK_EX)
+            f.seek(0)
+            old = f.read().strip()
+            f.truncate(0)
+            f.write(str(os.getpid()))
+        # the number may belong to another program by now
+        if old.isdigit() and b"kiro-keybindings/main.py" in Path(f"/proc/{old}/cmdline").read_bytes():
+            os.kill(int(old), signal.SIGTERM)
+    except OSError:
+        pass
+
+
 class Backend(QObject):
     modelChanged = Signal()
     busyChanged = Signal()
@@ -307,6 +329,9 @@ def main():
             reasons = ["No keybindings.txt found for this environment (try --dev for the sample)."]
         show_launch_error(reasons)
         return 1
+
+    if not args.shot:
+        replace_running()
 
     title, sections = parse(str(path))
     wm = "sample (dev)" if args.dev else (detect_wm() or title or "")
