@@ -344,6 +344,8 @@ def main():
     app = QGuiApplication(sys.argv)
     app.setOrganizationName("kiro")
     app.setApplicationName("kiro-keybindings")
+    # the window's app id on Wayland: without it the dock shows a blank icon
+    app.setDesktopFileName("kiro-keybindings")
     backend = Backend(sections, args.title or title or "Keybindings", wm, str(path))
 
     here = Path(__file__).resolve().parent
