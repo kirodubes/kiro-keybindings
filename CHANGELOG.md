@@ -3,6 +3,17 @@
 All notable changes to **kiro-keybindings** are documented here.
 
 
+## 2027.01.01
+
+### What Changed
+- **COSMIC:** Super + Ctrl + S shows the keys of the COSMIC desktop (package `kiro-cosmic-keybindings`).
+
+### Technical Details
+- `cosmic` in `DESKTOP_SHEETS`: the user's `~/.config/cosmic/keybindings.txt`, or the packaged sheet. Checked on COSMIC 1.12.
+
+### Files Modified
+- `usr/share/kiro-keybindings/main.py`
+
 ## 2026.12.28
 
 ### What Changed

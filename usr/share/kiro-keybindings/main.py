@@ -112,6 +112,7 @@ DESKTOP_SHEETS = {
     "mate": ("mate", "/usr/share/kiro-mate-keybindings/keybindings.txt"),
     "x-cinnamon": ("cinnamon", "/usr/share/kiro-cinnamon-keybindings/keybindings.txt"),
     "gnome": ("gnome", "/usr/share/kiro-gnome-keybindings/keybindings.txt"),
+    "cosmic": ("cosmic", "/usr/share/kiro-cosmic-keybindings/keybindings.txt"),
 }
 
 
