@@ -8,13 +8,15 @@ All notable changes to **kiro-keybindings** are documented here.
 ### What Changed
 - **COSMIC:** Super + Ctrl + S shows the keys of the COSMIC desktop (package `kiro-cosmic-keybindings`).
 - **The overview has its own icon in the dock** on COSMIC and other Wayland desktops, instead of a blank one.
+- **Nothing is cut off on small screens on COSMIC.**
 
 ### Technical Details
 - `cosmic` in `DESKTOP_SHEETS`: the user's `~/.config/cosmic/keybindings.txt`, or the packaged sheet. Checked on COSMIC 1.12.
 - `setDesktopFileName`: Qt used `main.py` as the window's app id.
+- `minimumWidth` 1180, or the screen width minus 60 when that is smaller.
 
 ### Files Modified
-- `usr/share/kiro-keybindings/main.py`
+- `usr/share/kiro-keybindings/main.py`, `Cheatsheet.qml`
 
 ## 2026.12.28
 

@@ -175,6 +175,8 @@ Window {
         if (!appShot) {
             width = Math.min(width, Screen.width - 60)
             height = Math.min(height, Screen.height - 60)
+            // COSMIC opens new windows at two thirds of the screen, which cut off the right column
+            minimumWidth = Math.min(1180, width)
         }
         x = Math.round(Screen.width / 2 - width / 2)
         y = Math.round(Screen.height / 2 - height / 2)
